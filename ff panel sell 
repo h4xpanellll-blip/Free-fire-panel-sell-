@@ -1,0 +1,256 @@
+import React, { useState } from "react";
+
+const products = {
+  "Malaysia/Singapore": [
+    {
+      id: 1,
+      title: "Legendary Eclipse 50 Pulls",
+      price: 17.62,
+      originalPrice: 19.15,
+      discount: 1.53,
+      image:
+        "https://wpimg.wallstcn.com/94f68a55-6792-4d63-b9a5-31175e7321bf.png",
+      label: "Legendary Eclipse 50 Pulls",
+    },
+    {
+      id: 2,
+      title: "EVO VAULT - one of the EVO Guns",
+      price: 13.02,
+      originalPrice: 14.15,
+      discount: 1.13,
+      image:
+        "https://cdn-icons-png.flaticon.com/512/1055/1055646.png", // placeholder image
+      label: "One of the EVO Guns",
+    },
+    {
+      id: 3,
+      title: "BOOYAH PASS",
+      price: null,
+      originalPrice: null,
+      discount: null,
+      image:
+        "https://cdn-icons-png.flaticon.com/512/1060/1060228.png", // placeholder
+      label: "BOOYAH PASS",
+    },
+    {
+      id: 4,
+      title: "BOOYAH PASS PLUS",
+      price: null,
+      originalPrice: null,
+      discount: null,
+      image:
+        "https://cdn-icons-png.flaticon.com/512/1060/1060228.png", // placeholder
+      label: "PLUS",
+      isPlus: true,
+    },
+  ],
+  Brazil: [],
+  "USA&Latam": [],
+};
+
+export default function App() {
+  const [selectedRegion, setSelectedRegion] = useState("Malaysia/Singapore");
+  // Preset selected product id = 1, matching the default highlight in screenshot
+  const [selectedProductId, setSelectedProductId] = useState(1);
+
+  const selectedProducts = products[selectedRegion];
+
+  // Calculate savings for the selected product
+  const selectedProduct = selectedProducts.find(
+    (product) => product.id === selectedProductId
+  );
+
+  return (
+    <div className="app">
+      {/* Navbar */}
+      <nav className="navbar">
+        <button className="menu-btn" aria-label="Menu">
+          ☰
+        </button>
+        <div className="logo">
+          <span className="lootbar-text">LOOTBAR</span>
+          <span className="gg-text">.gg</span>
+        </div>
+        <button className="search-btn" aria-label="Search">
+          🔍
+        </button>
+        <select className="lang-currency" aria-label="Language and Currency">
+          <option value="en/usd">EN / USD</option>
+          {/* other options can be added */}
+        </select>
+      </nav>
+
+      {/* Top-up Header */}
+      <header className="topup-header">
+        <button
+          className="back-btn"
+          aria-label="Go back"
+          onClick={() => alert("Go back")}
+        >
+          ←
+        </button>
+        <h1>Top-up</h1>
+      </header>
+
+      {/* Highlights */}
+      <div className="highlights">
+        <div className="highlight-item">
+          <span role="img" aria-label="Fast">
+            ⚡
+          </span>{" "}
+          Fast
+        </div>
+        <div className="highlight-item">
+          <span role="img" aria-label="Safe">
+            ✅
+          </span>{" "}
+          Safe
+        </div>
+        <div className="highlight-item">
+          <span role="img" aria-label="Support 24/7">
+            🎧
+          </span>{" "}
+          24/7
+        </div>
+      </div>
+
+      {/* Product Info */}
+      <div className="product-info">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/5968/5968379.png" // Free Fire icon placeholder
+          alt="Free Fire"
+          className="game-icon"
+        />
+        <div className="game-details">
+          <h2>Free Fire</h2>
+          <p className="sold-count">100k+ Sold</p>
+          <div className="rating">
+            <span className="rating-score">5.0</span>
+            <span className="stars" aria-label="5 stars">
+              ⭐⭐⭐⭐⭐
+            </span>
+            <span className="review-count">31,901</span>
+          </div>
+        </div>
+        <div className="gift-offer">
+          <span className="gift-icon">🎁</span>
+          <small>3*10% OFF</small>
+        </div>
+      </div>
+
+      {/* Warning / Info */}
+      <div className="info-bar" role="alert">
+        Americas Area Topup may take 10 minutes, Lon...
+        <button className="info-arrow" aria-label="More info">
+          &gt;
+        </button>
+      </div>
+
+      {/* Region Tabs */}
+      <div className="region-tabs">
+        {Object.keys(products).map((region) => (
+          <button
+            key={region}
+            onClick={() => {
+              setSelectedRegion(region);
+              if (products[region].length > 0) {
+                setSelectedProductId(products[region][0].id);
+              }
+            }}
+            className={`region-tab ${
+              region === selectedRegion ? "active" : ""
+            }`}
+          >
+            {region}
+          </button>
+        ))}
+      </div>
+
+      {/* Products Grid */}
+      <div className="products-grid">
+        {selectedProducts.map((product) => (
+          <div
+            key={product.id}
+            className={`product-card ${
+              product.id === selectedProductId ? "selected" : ""
+            }`}
+            onClick={() => setSelectedProductId(product.id)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") setSelectedProductId(product.id);
+            }}
+          >
+            <img className="product-image" src={product.image} alt={product.label} />
+            {product.isPlus && <div className="plus-label">PLUS</div>}
+            <div className="product-info-card">
+              <strong>{product.title}</strong>
+              {product.price && (
+                <>
+                  <div className="price-row">
+                    <span className="price">${product.price.toFixed(2)}</span>
+                    <span className="discount">
+                      -${product.discount ? product.discount.toFixed(2) : 0}
+                    </span>
+                  </div>
+                  <s className="original-price">
+                    ${product.originalPrice?.toFixed(2)}
+                  </s>
+                </>
+              )}
+            </div>
+            <button
+              className="info-btn"
+              aria-label={`More info about ${product.title}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                alert(`${product.title} info`);
+              }}
+            >
+              ⓘ
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {/* Coupon Offer */}
+      <div className="coupon-banner">
+        <span role="img" aria-label="Coupon">
+          🅱
+        </span>{" "}
+        Sign up & get a <strong>8% OFF</strong> coupon{" "}
+        <button
+          className="sign-up-btn"
+          onClick={() => alert("Sign up clicked")}
+          aria-label="Sign Up"
+        >
+          Sign Up &gt;
+        </button>
+        <button
+          className="close-btn"
+          aria-label="Close Coupon Banner"
+          onClick={() => alert("Close Coupon Banner")}
+        >
+          ✕
+        </button>
+      </div>
+
+      {/* Footer with price and button */}
+      <footer className="footer">
+        <div className="savings">
+          Savings ${selectedProduct?.discount?.toFixed(2) || "0"}
+        </div>
+        <div className="total-price">
+          ${selectedProduct?.price?.toFixed(2) || "-"}
+        </div>
+        <button
+          className="topup-btn"
+          onClick={() => alert("Top-up Now")}
+          aria-label="Top-up Now"
+        >
+          Top-up Now
+        </button>
+      </footer>
+    </div>
+  );
+}
